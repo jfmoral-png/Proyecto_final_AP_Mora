@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crear cuenta | Depende el Micro</title>
+</head>
+<body>
+    <header>
+        <a href="index.html">Depende el Micro</a>
+    </header>
+
+    <main>
+        <section aria-labelledby="titulo">
+            <h1 id="titulo">Crear cuenta</h1>
+            <p>Registra tus datos para empezar a usar la plataforma.</p>
+
+            <form action="/register" method="post">
+                <div>
+                    <label for="nombre">Nombre completo</label>
+                    <input id="nombre" name="nombre" type="text" autocomplete="name" required>
+                </div>
+                <div>
+                    <label for="correo">Correo electrónico</label>
+                    <input id="correo" name="correo" type="email" autocomplete="email" required>
+                </div>
+                <div>
+                    <label for="usuario">Nombre de usuario</label>
+                    <input id="usuario" name="usuario" type="text" autocomplete="username" required>
+                </div>
+                <div>
+                    <label for="contrasena">Contraseña</label>
+                    <input id="contrasena" name="contrasena" type="password" autocomplete="new-password" required>
+                </div>
+                <button type="submit">Crear cuenta</button>
+            </form>
+
+            <p>¿Ya tienes una cuenta? <a href="index.html">Inicia sesión</a></p>
+        </section>
+    </main>
+</body>
+</html>

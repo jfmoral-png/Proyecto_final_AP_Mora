@@ -3,16 +3,32 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>DEPENDE EL MICRO</title>
+    <title>Iniciar sesión | Depende el Micro</title>
 </head>
 <body>
-    <h1>DEPENDE EL MICRO</h1>
-    <br>
-    <form action="/login" method="post">
-        <input type="text" name="username" placeholder="Usuario o correo" required>
-        <input type="password" name="password" placeholder="Contraseña" required>
-        <button type="submit">Iniciar Sesión</button>
-        <a href="/register">Registrarse</a>
-    </form>
+    <header>
+        <a href="index.html">Depende el Micro</a>
+    </header>
+
+    <main>
+        <section aria-labelledby="titulo">
+            <h1 id="titulo">Iniciar sesión</h1>
+            <p>Ingresa a la plataforma para administrar tus vehículos.</p>
+
+            <form action="/login" method="post">
+                <div>
+                    <label for="username">Usuario o correo</label>
+                    <input id="username" name="username" type="text" autocomplete="username" required>
+                </div>
+                <div>
+                    <label for="password">Contraseña</label>
+                    <input id="password" name="password" type="password" autocomplete="current-password" required>
+                </div>
+                <button type="submit">Iniciar sesión</button>
+            </form>
+
+            <p>¿Todavía no tienes cuenta? <a href="registro.html">Regístrate</a></p>
+        </section>
+    </main>
 </body>
 </html>

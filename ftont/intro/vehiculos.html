@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vehículos | Depende el Micro</title>
+</head>
+<body>
+    <header>
+        <a href="panel.html">Depende el Micro</a>
+        <nav aria-label="Navegación principal">
+            <a href="panel.html">Inicio</a>
+            <a href="vehiculos.html" aria-current="page">Vehículos</a>
+            <a href="index.html">Cerrar sesión</a>
+        </nav>
+    </header>
+
+    <main>
+        <h1>Vehículos</h1>
+        <p>Consulta la flota o registra un vehículo nuevo.</p>
+
+        <section aria-labelledby="lista-titulo">
+            <h2 id="lista-titulo">Flota registrada</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th scope="col">Placa</th>
+                        <th scope="col">Tipo</th>
+                        <th scope="col">Marca</th>
+                        <th scope="col">Modelo</th>
+                        <th scope="col">Capacidad de carga</th>
+                        <th scope="col">Estado</th>
+                        <th scope="col">Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>ABC123</td>
+                        <td>Camión</td>
+                        <td>Chevrolet</td>
+                        <td>2022</td>
+                        <td>5000</td>
+                        <td>Disponible</td>
+                        <td><button type="button">Editar</button> <button type="button">Eliminar</button></td>
+                    </tr>
+                    <tr>
+                        <td>XYZ789</td>
+                        <td>Furgón</td>
+                        <td>Renault</td>
+                        <td>2021</td>
+                        <td>2500</td>
+                        <td>Disponible</td>
+                        <td><button type="button">Editar</button> <button type="button">Eliminar</button></td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section id="nuevo-vehiculo" aria-labelledby="formulario-titulo">
+            <h2 id="formulario-titulo">Registrar vehículo</h2>
+            <form action="/vehiculos" method="post">
+                <div>
+                    <label for="placa">Placa</label>
+                    <input id="placa" name="placa" type="text" maxlength="20" required>
+                </div>
+                <div>
+                    <label for="tipo-vehiculo">Tipo de vehículo</label>
+                    <input id="tipo-vehiculo" name="tipo_vehiculo" type="text" maxlength="100" required>
+                </div>
+                <div>
+                    <label for="marca">Marca</label>
+                    <input id="marca" name="marca" type="text" maxlength="100" required>
+                </div>
+                <div>
+                    <label for="modelo">Modelo</label>
+                    <input id="modelo" name="modelo" type="text" maxlength="100" required>
+                </div>
+                <div>
+                    <label for="capacidad-carga">Capacidad de carga</label>
+                    <input id="capacidad-carga" name="capacidad_carga" type="number" min="0" step="0.01" required>
+                </div>
+                <div>
+                    <label for="estado">Estado</label>
+                    <select id="estado" name="estado" required>
+                        <option value="disponible">Disponible</option>
+                        <option value="en_ruta">En ruta</option>
+                        <option value="mantenimiento">En mantenimiento</option>
+                        <option value="inactivo">Inactivo</option>
+                    </select>
+                </div>
+                <button type="submit">Guardar vehículo</button>
+            </form>
+        </section>
+    </main>
+</body>
+</html>

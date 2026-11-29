@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel | Depende el Micro</title>
+</head>
+<body>
+    <header>
+        <a href="panel.html">Depende el Micro</a>
+        <nav aria-label="Navegación principal">
+            <a href="panel.html" aria-current="page">Inicio</a>
+            <a href="vehiculos.html">Vehículos</a>
+            <a href="index.html">Cerrar sesión</a>
+        </nav>
+    </header>
+
+    <main>
+        <h1>Panel de control</h1>
+        <p>Resumen de la flota y acceso rápido a la administración.</p>
+
+        <section aria-labelledby="resumen-titulo">
+            <h2 id="resumen-titulo">Resumen de vehículos</h2>
+            <dl>
+                <div>
+                    <dt>Total de vehículos</dt>
+                    <dd>2</dd>
+                </div>
+                <div>
+                    <dt>Disponibles</dt>
+                    <dd>2</dd>
+                </div>
+                <div>
+                    <dt>En ruta</dt>
+                    <dd>0</dd>
+                </div>
+                <div>
+                    <dt>En mantenimiento</dt>
+                    <dd>0</dd>
+                </div>
+            </dl>
+        </section>
+
+        <section aria-labelledby="acciones-titulo">
+            <h2 id="acciones-titulo">Accesos rápidos</h2>
+            <p><a href="vehiculos.html">Consultar y administrar vehículos</a></p>
+            <p><a href="vehiculos.html#nuevo-vehiculo">Registrar un vehículo</a></p>
+        </section>
+    </main>
+</body>
+</html>
