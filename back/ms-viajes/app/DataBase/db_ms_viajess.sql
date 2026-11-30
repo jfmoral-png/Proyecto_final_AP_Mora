@@ -1,7 +1,7 @@
 CREATE DATABASE IF NOT EXISTS db_ms_viajess;
 USE db_ms_viajess;
 
-CREATE TABLE seguimientos_viajes (
+CREATE TABLE IF NOT EXISTS seguimientos_viajes (
     id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
 
     programacion_viaje_id BIGINT UNSIGNED NOT NULL,

@@ -1,7 +1,7 @@
 CREATE DATABASE IF NOT EXISTS db_ms_rutas;
 USE db_ms_rutas;
 
-CREATE TABLE rutas (
+CREATE TABLE IF NOT EXISTS rutas (
     id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
     ciudad_origen VARCHAR(100) NOT NULL,
     ciudad_destino VARCHAR(100) NOT NULL,

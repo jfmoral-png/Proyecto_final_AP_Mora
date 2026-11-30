@@ -1,7 +1,7 @@
 CREATE DATABASE IF NOT EXISTS db_ms_conductores;
 USE db_ms_conductores;
 
-CREATE TABLE conductores (
+CREATE TABLE IF NOT EXISTS conductores (
     id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
     nombres VARCHAR(100) NOT NULL,
     apellidos VARCHAR(100) NOT NULL,

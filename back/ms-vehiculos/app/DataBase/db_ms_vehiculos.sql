@@ -1,7 +1,7 @@
 CREATE DATABASE IF NOT EXISTS db_ms_vehiculos;
 USE db_ms_vehiculos;
 
-CREATE TABLE vehiculos (
+CREATE TABLE IF NOT EXISTS vehiculos (
     id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
     placa VARCHAR(20) NOT NULL UNIQUE,
     tipo_vehiculo VARCHAR(100) NOT NULL,
