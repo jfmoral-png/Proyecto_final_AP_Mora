@@ -1,16 +1,16 @@
 <?php
 
-use Psr\Http\Message\ResponseInterface as Response;
-use Psr\Http\Message\ServerRequestInterface as Request;
 use Slim\Factory\AppFactory;
 
-require __DIR__ . '/../vendor/autoload.php';
+require __DIR__ . '/../ms-auth/vendor/autoload.php';
 
 $app = AppFactory::create();
+$app->setBasePath($_SERVER['SCRIPT_NAME']);
+$app->addBodyParsingMiddleware();
 
-$app->get('/', function (Request $request, Response $response, $args) {
-    $response->getBody()->write("Hello world!");
-    return $response;
-});
+require __DIR__ . '/../ms-auth/app/global/conexion_db.php';
+$authRoutes = require __DIR__ . '/../ms-auth/app/presentation/Routers/endpoints.php';
+$authRoutes($app);
+$app->addErrorMiddleware(false, true, false);
 
 $app->run();

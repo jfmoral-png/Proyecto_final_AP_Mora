@@ -2,7 +2,7 @@
 
 namespace App\Presentation\Repositories;
 
-use App\Controllers\UsersController;
+use App\Controllers\Vehiculos_Controller;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Psr\Http\Message\ResponseInterface as Response;
 use Psr\Http\Message\ServerRequestInterface as Request;
@@ -11,50 +11,85 @@ class Vehiculos_Repositori
 {
     public function create_vehiculo(Request $request, Response $response, array $args): Response
     {
-        $data = $request->getParsedBody();
-        $usersController = new UsersController();
-        $vehiculo = $usersController->createVehiculo($data);
-
-        if ($vehiculo) {
-            return $response->withJson($vehiculo, 201);
-        } else {
-            return $response->withJson(['error' => 'No se pudo crear el vehículo'], 400);
+        try {
+            $data = $request->getParsedBody();
+            $controller = new Vehiculos_Controller();
+            $vehiculo = $controller->createVehiculo($data);
+            $response->getBody()->write(json_encode($vehiculo));
+            return $response->withStatus(201)->withHeader('Content-Type', 'application/json');
+        } catch (\InvalidArgumentException $e) {
+            $response->getBody()->write(json_encode(['error' => $e->getMessage()]));
+            return $response->withStatus(422)->withHeader('Content-Type', 'application/json');
         }
     }
 
     public function get_vehiculos(Request $request, Response $response, array $args): Response
     {
-        $usersController = new UsersController();
-        $vehiculos = $usersController->getAllVehiculos();
-
-        return $response->withJson($vehiculos);
+        $controller = new Vehiculos_Controller();
+        $params = $request->getQueryParams();
+        $vehiculos = $controller->search(
+            $params['placa'] ?? null,
+            $params['estado'] ?? null,
+            $params['tipo'] ?? null
+        );
+        $response->getBody()->write(json_encode($vehiculos));
+        return $response->withHeader('Content-Type', 'application/json');
     }
 
     public function update_vehiculo(Request $request, Response $response, array $args): Response
     {
         $id = $args['id'];
         $data = $request->getParsedBody();
-        $usersController = new UsersController();
-        $vehiculo = $usersController->updateVehiculo($id, $data);
-
-        if ($vehiculo) {
-            return $response->withJson($vehiculo);
-        } else {
-            return $response->withJson(['error' => 'Vehículo no encontrado'], 404);
+        $controller = new Vehiculos_Controller();
+        try {
+            $vehiculo = $controller->updateVehiculo($id, $data);
+            $response->getBody()->write(json_encode($vehiculo ? $vehiculo : ['error' => 'Vehículo no encontrado']));
+            return $response
+                ->withStatus($vehiculo ? 200 : 404)
+                ->withHeader('Content-Type', 'application/json');
+        } catch (\InvalidArgumentException $e) {
+            $response->getBody()->write(json_encode(['error' => $e->getMessage()]));
+            return $response->withStatus(422)->withHeader('Content-Type', 'application/json');
         }
     }
 
     public function esrado_vehiculo(Request $request, Response $response, array $args): Response
     {
         $id = $args['id'];
-        $usersController = new UsersController();
-        $vehiculo = $usersController->getVehiculoById($id);
+        $controller = new Vehiculos_Controller();
+        $vehiculo = $controller->getVehiculoById($id);
 
         if ($vehiculo) {
-            return $response->withJson(['estado' => $vehiculo->estado]);
+            $response->getBody()->write(json_encode(['estado' => $vehiculo->estado]));
+            return $response->withHeader('Content-Type', 'application/json');
         } else {
-            return $response->withJson(['error' => 'Vehículo no encontrado'], 404);
+            $response->getBody()->write(json_encode(['error' => 'Vehículo no encontrado']));
+            return $response->withStatus(404)->withHeader('Content-Type', 'application/json');
         }
+    }
+
+    public function changeStatus(Request $request, Response $response, array $args): Response
+    {
+        $data = $request->getParsedBody();
+        $controller = new Vehiculos_Controller();
+        $vehiculo = $controller->changeStatus($args['id'], $data['estado'] ?? '');
+        $response->getBody()->write(json_encode($vehiculo ? [
+            'message' => 'Estado actualizado',
+            'vehiculo' => $vehiculo,
+        ] : ['error' => 'Vehiculo no encontrado']));
+        return $response
+            ->withStatus($vehiculo ? 200 : 404)
+            ->withHeader('Content-Type', 'application/json');
+    }
+
+    public function deleteVehiculo(Request $request, Response $response, array $args): Response
+    {
+        $controller = new Vehiculos_Controller();
+        $deleted = $controller->deleteVehiculo($args['id']);
+        $response->getBody()->write(json_encode(['message' => $deleted ? 'Vehiculo eliminado' : 'Vehiculo no encontrado']));
+        return $response
+            ->withStatus($deleted ? 200 : 404)
+            ->withHeader('Content-Type', 'application/json');
     }
 
 }

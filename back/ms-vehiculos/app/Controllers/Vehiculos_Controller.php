@@ -2,9 +2,8 @@
 
 namespace App\Controllers;
 
-use App\Models\User;
-use Exception;
-use Illuminate\Database\Eloquent\Collection;
+use App\Models\Vehiculos;
+use InvalidArgumentException;
 
 class Vehiculos_Controller
 {
@@ -22,6 +21,8 @@ class Vehiculos_Controller
 
     public function createVehiculo($data)
     {
+        $this->validateVehiculo($data);
+        $data['estado'] = $data['estado'] ?? 'disponible';
         $vehiculo = Vehiculos::create($data);
         return $vehiculo;
     }
@@ -30,6 +31,7 @@ class Vehiculos_Controller
     {
         $vehiculo = Vehiculos::find($id);
         if ($vehiculo) {
+            $this->validateVehiculo($data, $id);
             $vehiculo->update($data);
             return $vehiculo;
         }
@@ -53,5 +55,55 @@ class Vehiculos_Controller
             return true;
         }
         return false;
+    }
+
+    public function search($placa = null, $estado = null, $tipo = null)
+    {
+        $query = Vehiculos::query();
+
+        if ($placa !== null && $placa !== '') {
+            $query->where('placa', 'like', '%' . $placa . '%');
+        }
+        if ($estado !== null && $estado !== '') {
+            $query->where('estado', $estado);
+        }
+        if ($tipo !== null && $tipo !== '') {
+            $query->where('tipo_vehiculo', 'like', '%' . $tipo . '%');
+        }
+
+        return $query->orderBy('id')->get();
+    }
+
+    public function changeStatus($id, $estado)
+    {
+        if (!in_array($estado, ['disponible', 'en_ruta', 'mantenimiento', 'inactivo'], true)) {
+            throw new InvalidArgumentException('Estado de vehiculo no valido');
+        }
+
+        $vehiculo = Vehiculos::find($id);
+        if (!$vehiculo) {
+            return null;
+        }
+
+        $vehiculo->estado = $estado;
+        $vehiculo->save();
+        return $vehiculo;
+    }
+
+    private function validateVehiculo(array $data, $ignoreId = null)
+    {
+        if (isset($data['capacidad_carga']) && (float) $data['capacidad_carga'] <= 0) {
+            throw new InvalidArgumentException('La capacidad debe ser mayor a cero');
+        }
+
+        if (isset($data['placa'])) {
+            $query = Vehiculos::where('placa', $data['placa']);
+            if ($ignoreId !== null) {
+                $query->where('id', '!=', $ignoreId);
+            }
+            if ($query->exists()) {
+                throw new InvalidArgumentException('La placa ya existe');
+            }
+        }
     }
 }

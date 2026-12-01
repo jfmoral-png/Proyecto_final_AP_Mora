@@ -3,8 +3,7 @@
 namespace App\Controllers;
 
 use App\Models\Usuarios;
-use Illuminate\Database\Eloquent\Collection;
-use Exception;
+use Illuminate\Database\Eloquent\ModelNotFoundException;
 
 class Usuarios_controller
 {
@@ -33,10 +32,38 @@ class Usuarios_controller
             return null;
         }
 
+        $token = bin2hex(random_bytes(32));
+        $user->token = $token;
         $user->sesion_activa = true;
+        $user->estado = 'activo';
         $user->save();
 
         return $user;
+    }
+
+    public function logout($token)
+    {
+        $user = Usuarios::where('token', $token)
+            ->where('sesion_activa', true)
+            ->first();
+
+        if (!$user) {
+            return false;
+        }
+
+        $user->token = null;
+        $user->sesion_activa = false;
+        $user->save();
+
+        return true;
+    }
+
+    public function validateToken($token)
+    {
+        return Usuarios::where('token', $token)
+            ->where('sesion_activa', true)
+            ->where('estado', 'activo')
+            ->first();
     }
 
     public function register($nombre, $correo, $usuario = null, $contrasena = null, $rol = 'operador')

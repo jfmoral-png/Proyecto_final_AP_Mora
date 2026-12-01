@@ -9,8 +9,7 @@ class Conductores_Controller
 {
     public function getAllConductores()
     {
-        $conductores = Conductores::all();
-        return $conductores;
+        return Conductores::orderBy('id')->get();
     }
 
     public function getConductorById($id)
@@ -21,6 +20,8 @@ class Conductores_Controller
 
     public function createConductor($data)
     {
+        $this->validateConductor($data);
+        $data['estado'] = $data['estado'] ?? 'disponible';
         $conductor = Conductores::create($data);
         return $conductor;
     }
@@ -29,6 +30,7 @@ class Conductores_Controller
     {
         $conductor = Conductores::find($id);
         if ($conductor) {
+            $this->validateConductor($data, $id);
             $conductor->update($data);
             return $conductor;
         }
@@ -43,5 +45,66 @@ class Conductores_Controller
             return true;
         }
         return false;
+    }
+
+    public function search($documento = null, $licencia = null, $estado = null)
+    {
+        $query = Conductores::query();
+
+        if ($documento !== null && $documento !== '') {
+            $query->where('documento', 'like', '%' . $documento . '%');
+        }
+        if ($licencia !== null && $licencia !== '') {
+            $query->where('numero_licencia', 'like', '%' . $licencia . '%');
+        }
+        if ($estado !== null && $estado !== '') {
+            $query->where('estado', $estado);
+        }
+
+        return $query->orderBy('id')->get();
+    }
+
+    public function changeStatus($id, $estado)
+    {
+        if (!in_array($estado, ['disponible', 'en_ruta', 'inactivo'], true)) {
+            throw new \InvalidArgumentException('Estado de conductor no valido');
+        }
+
+        $conductor = Conductores::find($id);
+        if (!$conductor) {
+            return null;
+        }
+
+        $conductor->estado = $estado;
+        $conductor->save();
+        return $conductor;
+    }
+
+    private function validateConductor(array $data, $ignoreId = null)
+    {
+        if (isset($data['fecha_vencimiento_licencia']) &&
+            strtotime($data['fecha_vencimiento_licencia']) === false) {
+            throw new \InvalidArgumentException('Fecha de vencimiento invalida');
+        }
+
+        if (isset($data['documento'])) {
+            $query = Conductores::where('documento', $data['documento']);
+            if ($ignoreId !== null) {
+                $query->where('id', '!=', $ignoreId);
+            }
+            if ($query->exists()) {
+                throw new \InvalidArgumentException('El documento ya existe');
+            }
+        }
+
+        if (isset($data['numero_licencia'])) {
+            $query = Conductores::where('numero_licencia', $data['numero_licencia']);
+            if ($ignoreId !== null) {
+                $query->where('id', '!=', $ignoreId);
+            }
+            if ($query->exists()) {
+                throw new \InvalidArgumentException('La licencia ya existe');
+            }
+        }
     }
 }

@@ -7,7 +7,7 @@ $capsule = new Capsule;
 $capsule->addConnection([
     'driver'    => 'mysql', 
     'host'      => '127.0.0.1', //cambiar por la db a usar
-    'database'  => 'db_ms_viajes',
+    'database'  => 'db_ms_viajess',
     'username'  => 'root',
     'password'  => '',
     'charset'   => 'utf8',

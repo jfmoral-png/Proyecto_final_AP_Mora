@@ -1,12 +1,12 @@
 <?php
 
-namespace App\Controllers;
+namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 
 class Viajes extends Model 
 {
-    protected $table = 'viajes';
+    protected $table = 'seguimientos_viajes';
     protected $fillable = [
         'programacion_viaje_id',
         'fecha',

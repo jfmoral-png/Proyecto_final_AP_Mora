@@ -2,8 +2,7 @@
 
 namespace App\Presentation\Repositories;
 
-use Illuminate\Database\Collection;
-use Illuminate\Database\Eloquent\ModelNotFoundException;
+use App\Controllers\Conductores_Controller;
 use Psr\Http\Message\ResponseInterface as Response;
 use Psr\Http\Message\ServerRequestInterface as Request;
 
@@ -12,8 +11,13 @@ class Conductores_Repositori
     function all(Request $request, Response $response, $args): Response
     {
         $controller = new Conductores_Controller();
-        $rows = $controller->get_conductores();
-        $response->getBody()->write($rows->toJson());
+        $params = $request->getQueryParams();
+        $rows = $controller->search(
+            $params['documento'] ?? null,
+            $params['licencia'] ?? null,
+            $params['estado'] ?? null
+        );
+        $response->getBody()->write(json_encode($rows));
         return $response->withHeader("Content-Type", "application/json");
     }
 
@@ -31,16 +35,17 @@ class Conductores_Repositori
         $fecha_vencimiento_licencia = $data['fecha_vencimiento_licencia'] ?? '';
 
         try {
-            $conductor = $controller->create_conductor(
-                $nombre,
-                $apellido,
-                $documento,
-                $telefono,
-                $correo,
-                $numero_licencia,
-                $categoria_licencia,
-                $fecha_vencimiento_licencia
-            );
+            $conductor = $controller->createConductor([
+                'nombres' => $nombre,
+                'apellidos' => $apellido,
+                'documento' => $documento,
+                'telefono' => $telefono,
+                'correo' => $correo,
+                'numero_licencia' => $numero_licencia,
+                'categoria_licencia' => $categoria_licencia,
+                'fecha_vencimiento_licencia' => $fecha_vencimiento_licencia,
+                'estado' => $data['estado'] ?? 'disponible',
+            ]);
             if ($conductor) {
                 $response->getBody()->write(json_encode(['message' => 'Conductor creado exitosamente', 'conductor' => $conductor]));
                 return $response->withHeader("Content-Type", "application/json");
@@ -65,7 +70,7 @@ class Conductores_Repositori
         }
 
         try {
-            $conductor = $controller->get_conductor_by_id($id);
+            $conductor = $controller->getConductorById($id);
             if ($conductor) {
                 $response->getBody()->write(json_encode(['conductor' => $conductor]));
                 return $response->withHeader("Content-Type", "application/json");
@@ -91,7 +96,7 @@ class Conductores_Repositori
         }
 
         try {
-            $conductor = $controller->update_conductor($id, $data);
+            $conductor = $controller->updateConductor($id, $data);
             if ($conductor) {
                 $response->getBody()->write(json_encode(['message' => 'Conductor actualizado exitosamente', 'conductor' => $conductor]));
                 return $response->withHeader("Content-Type", "application/json");
@@ -116,7 +121,7 @@ class Conductores_Repositori
         }
 
         try {
-            $deleted = $controller->delete_conductor($id);
+            $deleted = $controller->deleteConductor($id);
             if ($deleted) {
                 $response->getBody()->write(json_encode(['message' => 'Conductor eliminado exitosamente']));
                 return $response->withHeader("Content-Type", "application/json");
@@ -127,6 +132,28 @@ class Conductores_Repositori
         } catch (\Exception $e) {
             $response->getBody()->write(json_encode(['message' => 'Error: ' . $e->getMessage()]));
             return $response->withStatus(500)->withHeader("Content-Type", "application/json");
+        }
+    }
+
+    public function changeStatus(Request $request, Response $response, $args): Response
+    {
+        $data = json_decode((string) $request->getBody(), true) ?? [];
+        $controller = new Conductores_Controller();
+
+        try {
+            $conductor = $controller->changeStatus($args['id'], $data['estado'] ?? '');
+            if (!$conductor) {
+                $response->getBody()->write(json_encode(['message' => 'Conductor no encontrado']));
+                return $response->withStatus(404)->withHeader('Content-Type', 'application/json');
+            }
+            $response->getBody()->write(json_encode([
+                'message' => 'Estado actualizado',
+                'conductor' => $conductor,
+            ]));
+            return $response->withHeader('Content-Type', 'application/json');
+        } catch (\InvalidArgumentException $e) {
+            $response->getBody()->write(json_encode(['message' => $e->getMessage()]));
+            return $response->withStatus(422)->withHeader('Content-Type', 'application/json');
         }
     }
 }

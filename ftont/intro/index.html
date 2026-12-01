@@ -12,7 +12,7 @@
             <h1 id="titulo">Iniciar sesión</h1>
             <p>Ingresa a la plataforma para administrar tus vehículos.</p>
 
-            <form action="/login" method="post">
+            <form id="login-form" action="../../back/public/index.php/login" method="post">
                 <div>
                     <label for="username">Usuario o correo</label>
                     <input id="username" name="username" type="text" autocomplete="username" required>
@@ -23,9 +23,11 @@
                 </div>
                 <button type="submit">Iniciar sesión</button>
             </form>
+            <p id="login-message" role="status" aria-live="polite"></p>
 
             <p>¿Todavía no tienes cuenta? <a href="registro.html">Regístrate</a></p>
         </section>
     </main>
+    <script src="index.js" defer></script>
 </body>
 </html>

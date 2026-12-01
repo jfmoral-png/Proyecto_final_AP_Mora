@@ -8,8 +8,8 @@ class Conductores extends Model
 {
     protected $table = 'conductores';
     protected $fillable = [
-        'nombre',
-        'apellido',
+        'nombres',
+        'apellidos',
         'documento',
         'telefono',
         'correo',
