@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Crear cuenta | Depende el Micro</title>
+    <link rel="stylesheet" href="../css/styles.css">
 </head>
 <body>
     <header>
@@ -15,20 +16,20 @@
             <h1 id="titulo">Crear cuenta</h1>
             <p>Registra tus datos para empezar a usar la plataforma.</p>
 
-            <form action="/register" method="post">
-                <div>
+            <form id="register-form" class="form form--register" action="/register" method="post">
+                <div class="form__field">
                     <label for="nombre">Nombre completo</label>
                     <input id="nombre" name="nombre" type="text" autocomplete="name" required>
                 </div>
-                <div>
+                <div class="form__field">
                     <label for="correo">Correo electrónico</label>
                     <input id="correo" name="correo" type="email" autocomplete="email" required>
                 </div>
-                <div>
+                <div class="form__field">
                     <label for="usuario">Nombre de usuario</label>
                     <input id="usuario" name="usuario" type="text" autocomplete="username" required>
                 </div>
-                <div>
+                <div class="form__field">
                     <label for="contrasena">Contraseña</label>
                     <input id="contrasena" name="contrasena" type="password" autocomplete="new-password" required>
                 </div>

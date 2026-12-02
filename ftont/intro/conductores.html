@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Conductores | LogiTrans Express</title>
+    <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+    <header>
+        <a href="panel.html">LogiTrans Express</a>
+        <nav aria-label="Navegación principal">
+            <a href="panel.html">Inicio</a>
+            <a href="conductores.html" aria-current="page">Conductores</a>
+            <a href="vehiculos.html">Vehículos</a>
+            <a href="rutas.html">Rutas</a>
+            <a href="programaciones.html">Programación</a>
+            <a href="viajes.html">Viajes</a>
+            <a href="index.html" id="logout-button">Cerrar sesión</a>
+        </nav>
+    </header>
+    <main>
+        <h1>Conductores</h1>
+        <p>Consulta, registra y actualiza la información de los conductores.</p>
+
+        <section class="data-section" aria-labelledby="driver-list-title">
+            <h2 id="driver-list-title">Conductores registrados</h2>
+            <form id="driver-search-form" class="filter-form">
+                <label for="driver-document-filter">Documento</label>
+                <input id="driver-document-filter" name="documento" type="search">
+                <label for="driver-license-filter">Licencia</label>
+                <input id="driver-license-filter" name="licencia" type="search">
+                <label for="driver-status-filter">Estado</label>
+                <select id="driver-status-filter" name="estado">
+                    <option value="">Todos</option>
+                    <option value="disponible">Disponible</option>
+                    <option value="en_ruta">En ruta</option>
+                    <option value="inactivo">Inactivo</option>
+                </select>
+                <button type="submit">Buscar</button>
+            </form>
+            <p id="driver-message" role="status" aria-live="polite"></p>
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th scope="col">Nombre</th>
+                        <th scope="col">Documento</th>
+                        <th scope="col">Teléfono</th>
+                        <th scope="col">Correo</th>
+                        <th scope="col">Licencia</th>
+                        <th scope="col">Vencimiento</th>
+                        <th scope="col">Estado</th>
+                        <th scope="col">Acciones</th>
+                    </tr>
+                </thead>
+                <tbody id="driver-list">
+                    <tr><td colspan="8">Los conductores aparecerán aquí.</td></tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section id="nuevo-conductor" class="data-section" aria-labelledby="driver-form-title">
+            <h2 id="driver-form-title">Registrar conductor</h2>
+            <form id="driver-form" class="form">
+                <input id="driver-id" name="id" type="hidden">
+                <div class="form__field">
+                    <label for="driver-first-name">Nombres</label>
+                    <input id="driver-first-name" name="nombre" type="text" autocomplete="given-name" required>
+                </div>
+                <div class="form__field">
+                    <label for="driver-last-name">Apellidos</label>
+                    <input id="driver-last-name" name="apellido" type="text" autocomplete="family-name" required>
+                </div>
+                <div class="form__field">
+                    <label for="driver-document">Documento</label>
+                    <input id="driver-document" name="documento" type="text" required>
+                </div>
+                <div class="form__field">
+                    <label for="driver-phone">Teléfono</label>
+                    <input id="driver-phone" name="telefono" type="tel" autocomplete="tel" required>
+                </div>
+                <div class="form__field">
+                    <label for="driver-email">Correo electrónico</label>
+                    <input id="driver-email" name="correo" type="email" autocomplete="email" required>
+                </div>
+                <div class="form__field">
+                    <label for="driver-license">Número de licencia</label>
+                    <input id="driver-license" name="numero_licencia" type="text" required>
+                </div>
+                <div class="form__field">
+                    <label for="driver-license-category">Categoría de licencia</label>
+                    <input id="driver-license-category" name="categoria_licencia" type="text" required>
+                </div>
+                <div class="form__field">
+                    <label for="driver-license-expiry">Vencimiento de licencia</label>
+                    <input id="driver-license-expiry" name="fecha_vencimiento_licencia" type="date" required>
+                </div>
+                <div class="form__field">
+                    <label for="driver-status">Estado</label>
+                    <select id="driver-status" name="estado" required>
+                        <option value="disponible">Disponible</option>
+                        <option value="en_ruta">En ruta</option>
+                        <option value="inactivo">Inactivo</option>
+                    </select>
+                </div>
+                <button id="driver-submit" type="submit">Guardar conductor</button>
+                <button id="driver-cancel" type="reset">Limpiar</button>
+            </form>
+        </section>
+    </main>
+    <script src="../js/api.js" defer></script>
+    <script src="../js/conductores.js" defer></script>
+</body>
+</html>

@@ -1,30 +1,29 @@
 const loginForm = document.querySelector("#login-form");
 const loginMessage = document.querySelector("#login-message");
+const api = window.LogiTransAPI;
 
-loginForm.addEventListener("submit", async (event) => {
+loginForm.addEventListener("submit", async function (event) {
     event.preventDefault();
-    loginMessage.textContent = "Iniciando sesión...";
+    api.showMessage(loginMessage, "Iniciando sesión...");
 
     const formData = new FormData(loginForm);
 
     try {
-        const response = await fetch(loginForm.action, {
+        const result = await api.request("auth", "/login", {
             method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({
+            body: {
                 username: formData.get("username"),
                 password: formData.get("password"),
-            }),
+            },
         });
-        const result = await response.json();
 
-        if (!response.ok) {
-            loginMessage.textContent = result.message || "No se pudo iniciar sesión.";
-            return;
+        if (!result || !result.token) {
+            throw new Error("El servidor no devolvió un token de sesión.");
         }
 
-        window.location.href = "panel.html";
+        api.saveSession(result.token, result.user);
+        window.location.replace("panel.html");
     } catch (error) {
-        loginMessage.textContent = "No se pudo conectar con el servidor. Verifica que Apache y MySQL estén activos.";
+        api.showMessage(loginMessage, error.message, "error");
     }
 });

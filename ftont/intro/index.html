@@ -3,31 +3,33 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Iniciar sesión | Depende el Micro</title>
+    <title>Iniciar sesión | LogiTrans Express</title>
+    <link rel="stylesheet" href="../css/styles.css">
 </head>
 <body>
 
     <main>
         <section aria-labelledby="titulo">
             <h1 id="titulo">Iniciar sesión</h1>
-            <p>Ingresa a la plataforma para administrar tus vehículos.</p>
+            <p>Ingresa a la plataforma de control de transporte de carga.</p>
 
-            <form id="login-form" action="../../back/public/index.php/login" method="post">
-                <div>
+            <form id="login-form" class="form form--login" action="http://localhost:8081/login" method="post">
+                <div class="form__field">
                     <label for="username">Usuario o correo</label>
                     <input id="username" name="username" type="text" autocomplete="username" required>
                 </div>
-                <div>
+                <div class="form__field">
                     <label for="password">Contraseña</label>
                     <input id="password" name="password" type="password" autocomplete="current-password" required>
                 </div>
                 <button type="submit">Iniciar sesión</button>
             </form>
-            <p id="login-message" role="status" aria-live="polite"></p>
+            <p id="login-message" class="form__message" role="status" aria-live="polite"></p>
 
             <p>¿Todavía no tienes cuenta? <a href="registro.html">Regístrate</a></p>
         </section>
     </main>
-    <script src="index.js" defer></script>
+    <script src="../js/api.js" defer></script>
+    <script src="../js/index.js" defer></script>
 </body>
 </html>

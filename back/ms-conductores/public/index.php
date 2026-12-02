@@ -13,6 +13,10 @@ $cors = require __DIR__ . '/../app/Middlewares/cors.php';
 $cors($app);
 
 $app->add(function ($request, $handler) {
+    if ($request->getMethod() === 'OPTIONS') {
+        return $handler->handle($request);
+    }
+
     $authorization = $request->getHeaderLine('Authorization');
     if (!str_starts_with($authorization, 'Bearer ') || trim(substr($authorization, 7)) === '') {
         $response = new \Slim\Psr7\Response();

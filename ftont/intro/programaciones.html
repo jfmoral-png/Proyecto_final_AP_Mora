@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Programación | LogiTrans Express</title>
+    <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+    <header>
+        <a href="panel.html">LogiTrans Express</a>
+        <nav aria-label="Navegación principal">
+            <a href="panel.html">Inicio</a>
+            <a href="conductores.html">Conductores</a>
+            <a href="vehiculos.html">Vehículos</a>
+            <a href="rutas.html">Rutas</a>
+            <a href="programaciones.html" aria-current="page">Programación</a>
+            <a href="viajes.html">Viajes</a>
+            <a href="index.html" id="logout-button">Cerrar sesión</a>
+        </nav>
+    </header>
+    <main>
+        <h1>Programación de viajes</h1>
+        <p>Asigna conductor, vehículo y ruta, y define los horarios del viaje.</p>
+
+        <section class="data-section" aria-labelledby="schedule-list-title">
+            <h2 id="schedule-list-title">Viajes programados</h2>
+            <form id="schedule-search-form" class="filter-form">
+                <label for="schedule-driver-filter">Conductor</label>
+                <select id="schedule-driver-filter" name="conductor">
+                    <option value="">Todos los conductores</option>
+                </select>
+                <label for="schedule-vehicle-filter">Vehículo</label>
+                <select id="schedule-vehicle-filter" name="vehiculo">
+                    <option value="">Todos los vehículos</option>
+                </select>
+                <label for="schedule-status-filter">Estado</label>
+                <select id="schedule-status-filter" name="estado">
+                    <option value="">Todos</option>
+                    <option value="programado">Programado</option>
+                    <option value="en_transito">En tránsito</option>
+                    <option value="finalizado">Finalizado</option>
+                    <option value="cancelado">Cancelado</option>
+                </select>
+                <label for="schedule-date-filter">Fecha</label>
+                <input id="schedule-date-filter" name="fecha" type="date">
+                <button type="submit">Buscar</button>
+            </form>
+            <p id="schedule-message" role="status" aria-live="polite"></p>
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th scope="col">Conductor</th>
+                        <th scope="col">Vehículo</th>
+                        <th scope="col">Ruta</th>
+                        <th scope="col">Salida</th>
+                        <th scope="col">Llegada estimada</th>
+                        <th scope="col">Estado</th>
+                        <th scope="col">Acciones</th>
+                    </tr>
+                </thead>
+                <tbody id="schedule-list">
+                    <tr><td colspan="7">Las programaciones aparecerán aquí.</td></tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section id="nueva-programacion" class="data-section" aria-labelledby="schedule-form-title">
+            <h2 id="schedule-form-title">Programar viaje</h2>
+            <form id="schedule-form" class="form">
+                <input id="schedule-id" name="id" type="hidden">
+                <div class="form__field">
+                    <label for="schedule-driver">Conductor</label>
+                    <select id="schedule-driver" name="conductor_id" required>
+                        <option value="">Selecciona un conductor</option>
+                    </select>
+                </div>
+                <div class="form__field">
+                    <label for="schedule-vehicle">Vehículo</label>
+                    <select id="schedule-vehicle" name="vehiculo_id" required>
+                        <option value="">Selecciona un vehículo</option>
+                    </select>
+                </div>
+                <div class="form__field">
+                    <label for="schedule-route">Ruta</label>
+                    <select id="schedule-route" name="ruta_id" required>
+                        <option value="">Selecciona una ruta</option>
+                    </select>
+                </div>
+                <div class="form__field">
+                    <label for="schedule-departure-date">Fecha de salida</label>
+                    <input id="schedule-departure-date" name="fecha_salida" type="date" required>
+                </div>
+                <div class="form__field">
+                    <label for="schedule-departure-time">Hora de salida</label>
+                    <input id="schedule-departure-time" name="hora_salida" type="time" required>
+                </div>
+                <div class="form__field">
+                    <label for="schedule-arrival-date">Fecha estimada de llegada</label>
+                    <input id="schedule-arrival-date" name="fecha_estimada_llegada" type="date" required>
+                </div>
+                <div class="form__field">
+                    <label for="schedule-notes">Observaciones</label>
+                    <textarea id="schedule-notes" name="observaciones" rows="3"></textarea>
+                </div>
+                <button id="schedule-submit" type="submit">Guardar programación</button>
+                <button id="schedule-cancel" type="reset">Limpiar</button>
+            </form>
+        </section>
+    </main>
+    <script src="../js/api.js" defer></script>
+    <script src="../js/programaciones.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Viajes | LogiTrans Express</title>
+    <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+    <header>
+        <a href="panel.html">LogiTrans Express</a>
+        <nav aria-label="Navegación principal">
+            <a href="panel.html">Inicio</a>
+            <a href="conductores.html">Conductores</a>
+            <a href="vehiculos.html">Vehículos</a>
+            <a href="rutas.html">Rutas</a>
+            <a href="programaciones.html">Programación</a>
+            <a href="viajes.html" aria-current="page">Viajes</a>
+            <a href="index.html" id="logout-button">Cerrar sesión</a>
+        </nav>
+    </header>
+    <main>
+        <h1>Seguimiento de viajes</h1>
+        <p>Controla el estado operativo y consulta las novedades de cada viaje.</p>
+
+        <section class="data-section" aria-labelledby="trip-list-title">
+            <h2 id="trip-list-title">Viajes</h2>
+            <form id="trip-search-form" class="filter-form">
+                <label for="trip-status-filter">Estado</label>
+                <select id="trip-status-filter" name="estado">
+                    <option value="">Todos</option>
+                    <option value="programado">Programado</option>
+                    <option value="en_transito">En tránsito</option>
+                    <option value="retrasado">Retrasado</option>
+                    <option value="finalizado">Finalizado</option>
+                    <option value="cancelado">Cancelado</option>
+                </select>
+                <button type="submit">Buscar</button>
+            </form>
+            <p id="trip-message" role="status" aria-live="polite"></p>
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th scope="col">Ruta</th>
+                        <th scope="col">Conductor</th>
+                        <th scope="col">Vehículo</th>
+                        <th scope="col">Salida</th>
+                        <th scope="col">Estado</th>
+                        <th scope="col">Acciones</th>
+                    </tr>
+                </thead>
+                <tbody id="trip-list">
+                    <tr><td colspan="6">Los viajes aparecerán aquí.</td></tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section id="trip-details" class="data-section" aria-labelledby="trip-details-title">
+            <h2 id="trip-details-title">Detalle e historial</h2>
+            <ol id="trip-history" aria-label="Historial del viaje">
+                <li>Selecciona un viaje para consultar su historial.</li>
+            </ol>
+            <form id="trip-novelty-form" class="form">
+                <input id="novelty-trip-id" name="id" type="hidden">
+                <div class="form__field">
+                    <label for="trip-novelty">Registrar novedad</label>
+                    <textarea id="trip-novelty" name="novedad" rows="3" required></textarea>
+                </div>
+                <button type="submit">Guardar novedad</button>
+            </form>
+            <form id="trip-state-form" class="form">
+                <input id="trip-state-id" name="id" type="hidden">
+                <div class="form__field">
+                    <label for="trip-state">Actualizar estado</label>
+                    <select id="trip-state" name="estado" required>
+                        <option value="">Selecciona un estado</option>
+                        <option value="programado">Programado</option>
+                        <option value="en_transito">En tránsito</option>
+                        <option value="retrasado">Retrasado</option>
+                        <option value="finalizado">Finalizado</option>
+                        <option value="cancelado">Cancelado</option>
+                    </select>
+                </div>
+                <button type="submit">Actualizar estado</button>
+            </form>
+        </section>
+    </main>
+    <script src="../js/api.js" defer></script>
+    <script src="../js/viajes.js" defer></script>
+</body>
+</html>

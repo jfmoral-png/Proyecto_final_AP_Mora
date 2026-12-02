@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rutas | LogiTrans Express</title>
+    <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+    <header>
+        <a href="panel.html">LogiTrans Express</a>
+        <nav aria-label="Navegación principal">
+            <a href="panel.html">Inicio</a>
+            <a href="conductores.html">Conductores</a>
+            <a href="vehiculos.html">Vehículos</a>
+            <a href="rutas.html" aria-current="page">Rutas</a>
+            <a href="programaciones.html">Programación</a>
+            <a href="viajes.html">Viajes</a>
+            <a href="index.html" id="logout-button">Cerrar sesión</a>
+        </nav>
+    </header>
+    <main>
+        <h1>Rutas</h1>
+        <p>Administra los trayectos disponibles para programar viajes.</p>
+
+        <section class="data-section" aria-labelledby="route-list-title">
+            <h2 id="route-list-title">Rutas registradas</h2>
+            <form id="route-search-form" class="filter-form">
+                <label for="route-city-filter">Buscar por ciudad</label>
+                <input id="route-city-filter" name="ciudad" type="search">
+                <button type="submit">Buscar</button>
+            </form>
+            <p id="route-message" role="status" aria-live="polite"></p>
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th scope="col">Origen</th>
+                        <th scope="col">Destino</th>
+                        <th scope="col">Distancia</th>
+                        <th scope="col">Tiempo estimado</th>
+                        <th scope="col">Observaciones</th>
+                        <th scope="col">Acciones</th>
+                    </tr>
+                </thead>
+                <tbody id="route-list">
+                    <tr><td colspan="6">Las rutas aparecerán aquí.</td></tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section id="nueva-ruta" class="data-section" aria-labelledby="route-form-title">
+            <h2 id="route-form-title">Registrar ruta</h2>
+            <form id="route-form" class="form">
+                <input id="route-id" name="id" type="hidden">
+                <div class="form__field">
+                    <label for="route-origin">Ciudad de origen</label>
+                    <input id="route-origin" name="ciudad_origen" type="text" required>
+                </div>
+                <div class="form__field">
+                    <label for="route-destination">Ciudad de destino</label>
+                    <input id="route-destination" name="ciudad_destino" type="text" required>
+                </div>
+                <div class="form__field">
+                    <label for="route-distance">Distancia (km)</label>
+                    <input id="route-distance" name="distancia" type="number" min="0.01" step="0.01" required>
+                </div>
+                <div class="form__field">
+                    <label for="route-duration">Tiempo estimado</label>
+                    <input id="route-duration" name="tiempo_estimado" type="text" placeholder="Ej. 4 horas" required>
+                </div>
+                <div class="form__field">
+                    <label for="route-notes">Observaciones</label>
+                    <textarea id="route-notes" name="observaciones" rows="3"></textarea>
+                </div>
+                <button id="route-submit" type="submit">Guardar ruta</button>
+                <button id="route-cancel" type="reset">Limpiar</button>
+            </form>
+        </section>
+    </main>
+    <script src="../js/api.js" defer></script>
+    <script src="../js/rutas.js" defer></script>
+</body>
+</html>
