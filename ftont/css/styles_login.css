@@ -1,9 +1,4 @@
 /* Styles for the login page (index)*/
-body {
-    background-color: #e7ec8f;
-    margin: 20px;
-}
-
 main {
     display: flex;
     justify-content: center;
