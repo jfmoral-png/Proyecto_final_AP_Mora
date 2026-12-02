@@ -1,0 +1,43 @@
+/* Styles for the login page (index)*/
+body {
+    background-color: #e7ec8f;
+    margin: 20px;
+}
+
+main {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 15vh;
+    padding: 10px;
+}
+
+section {
+    background-color: #f4eede;
+    align-items: center;
+    text-align: center;
+    border-radius: 10%;
+    padding: 10px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    width: 500px;
+}
+
+form {
+    background-color: #f4eede;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 10px;
+}
+
+div {
+    background-color: #f4eede;
+    padding: 10px;  
+}
+
+label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+}
+
