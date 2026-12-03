@@ -2,6 +2,9 @@
 
 ## Microservicios
 
+Para iniciar los cinco microservicios al mismo tiempo desde Windows, ejecutar
+`iniciar_microservicios.bat` ubicado en la raiz del proyecto.
+
 Ejecutar cada servicio desde su directorio:
 
 ```powershell
