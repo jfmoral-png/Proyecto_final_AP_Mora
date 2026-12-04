@@ -34,7 +34,7 @@ document.addEventListener("DOMContentLoaded", async function () {
         readCount("viajes-en-transito").textContent = schedules.filter(function (schedule) {
             const latest = latestTripBySchedule.get(String(schedule.id));
             const state = latest ? latest.estado : schedule.estado;
-            return state === "en_transito" || state === "retrasado";
+            return state === "en transito" || state === "retrasado";
         }).length;
         readCount("viajes-programados").textContent = schedules.filter(function (schedule) {
             const latest = latestTripBySchedule.get(String(schedule.id));

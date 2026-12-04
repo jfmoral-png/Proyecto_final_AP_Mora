@@ -5,7 +5,7 @@ const vehicleSearchForm = document.querySelector("#vehicle-search-form");
 
 function setVehicleForm(vehicle) {
     vehicleForm.elements.namedItem("id").value = vehicle ? vehicle.id : "";
-    ["placa", "tipo_vehiculo", "marca", "modelo", "capacidad_carga", "estado"].forEach(function (name) {
+    ["placa", "tipo vehiculo", "marca", "modelo", "capacidad carga", "estado"].forEach(function (name) {
         vehicleForm.elements.namedItem(name).value = vehicle ? (vehicle[name] ?? "") : (name === "estado" ? "disponible" : "");
     });
     document.querySelector("#vehicle-submit").textContent = vehicle ? "Actualizar vehículo" : "Guardar vehículo";
@@ -34,7 +34,7 @@ function renderVehicles(vehicles) {
 
     vehicles.forEach(function (vehicle) {
         const row = document.createElement("tr");
-        ["placa", "tipo_vehiculo", "marca", "modelo", "capacidad_carga"].forEach(function (name) {
+        ["placa", "tipo vehiculo", "marca", "modelo", "capacidad carga"].forEach(function (name) {
             addVehicleCell(row, vehicle[name]);
         });
 

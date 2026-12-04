@@ -5,7 +5,7 @@ const routeSearchForm = document.querySelector("#route-search-form");
 
 function setRouteForm(route) {
     routeForm.elements.namedItem("id").value = route ? route.id : "";
-    ["ciudad_origen", "ciudad_destino", "distancia", "tiempo_estimado", "observaciones"].forEach(function (name) {
+    ["ciudad origen", "ciudad destino", "distancia", "tiempo estimado", "observaciones"].forEach(function (name) {
         routeForm.elements.namedItem(name).value = route ? (route[name] ?? "") : "";
     });
     document.querySelector("#route-submit").textContent = route ? "Actualizar ruta" : "Guardar ruta";
@@ -34,7 +34,7 @@ function renderRoutes(routes) {
 
     routes.forEach(function (route) {
         const row = document.createElement("tr");
-        ["ciudad_origen", "ciudad_destino", "distancia", "tiempo_estimado", "observaciones"].forEach(function (name) {
+        ["ciudad origen", "ciudad destino", "distancia", "tiempo estimado", "observaciones"].forEach(function (name) {
             addRouteCell(row, route[name]);
         });
         const actions = document.createElement("td");

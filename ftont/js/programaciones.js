@@ -178,7 +178,7 @@ function setScheduleForm(schedule) {
         return vehicle.placa + " — " + vehicle.tipo_vehiculo;
     });
     scheduleForm.elements.namedItem("id").value = schedule ? schedule.id : "";
-    ["conductor_id", "vehiculo_id", "ruta_id", "fecha_salida", "hora_salida", "fecha_estimada_llegada", "observaciones"].forEach(function (name) {
+    ["conductor id", "vehiculo id", "ruta id", "fecha salida", "hora salida", "fecha estimada llegada", "observaciones"].forEach(function (name) {
         scheduleForm.elements.namedItem(name).value = schedule ? (schedule[name] ?? "") : "";
     });
     document.querySelector("#schedule-submit").textContent = schedule ? "Actualizar programación" : "Guardar programación";
