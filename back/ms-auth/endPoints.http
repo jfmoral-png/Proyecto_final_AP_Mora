@@ -1,1 +1,30 @@
-### PRUEBAS DE ENDPOINTS
+### Iniciar sesión
+# @name login
+POST http://localhost:8081/login
+Content-Type: application/json
+
+{
+  "username": "admin",
+  "password": "admin123"
+}
+
+@token = {{login.response.body.$.token}}
+
+### Iniciar sesión con correo
+POST http://localhost:8081/login
+Content-Type: application/json
+
+{
+  "email": "admin@logitrans.com",
+  "password": "admin123"
+}
+
+### Validar sesión
+GET http://localhost:8081/session/validate
+Accept: application/json
+Authorization: Bearer {{token}}
+
+### Cerrar sesión
+POST http://localhost:8081/logout
+Accept: application/json
+Authorization: Bearer {{token}}

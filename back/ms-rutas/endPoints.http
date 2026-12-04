@@ -1,1 +1,99 @@
-### PRUEBAS DE ENDPOINTS
+@token =
+@rutaId = 1
+@programacionId = 1
+
+### Listar rutas
+GET http://localhost:8084/rutas
+Accept: application/json
+Authorization: Bearer {{token}}
+
+### Buscar rutas por ciudad
+GET http://localhost:8084/rutas?ciudad=Bogota
+Accept: application/json
+Authorization: Bearer {{token}}
+
+### Obtener ruta por ID
+GET http://localhost:8084/rutas/1
+Accept: application/json
+Authorization: Bearer {{token}}
+
+### Crear ruta
+POST http://localhost:8084/rutas
+Content-Type: application/json
+Accept: application/json
+Authorization: Bearer {{token}}
+
+{
+  "ciudad_origen": "Bogotá",
+  "ciudad_destino": "Medellín",
+  "distancia": 420,
+  "tiempo_estimado": "08:30:00",
+  "observaciones": "Ruta de prueba"
+}
+
+### Actualizar ruta
+PUT http://localhost:8084/rutas/1
+Content-Type: application/json
+Accept: application/json
+Authorization: Bearer {{token}}
+
+{
+  "ciudad_origen": "Bogotá",
+  "ciudad_destino": "Cali",
+  "distancia": 460,
+  "tiempo_estimado": "09:00:00",
+  "observaciones": "Ruta actualizada"
+}
+
+### Eliminar ruta
+DELETE http://localhost:8084/rutas/1
+Accept: application/json
+Authorization: Bearer {{token}}
+
+### Listar programaciones
+GET http://localhost:8084/programaciones
+Accept: application/json
+Authorization: Bearer {{token}}
+
+### Filtrar programaciones
+GET http://localhost:8084/programaciones?conductor=1&vehiculo=1&estado=programado&fecha=2026-12-05
+Accept: application/json
+Authorization: Bearer {{token}}
+
+### Obtener programación por ID
+GET http://localhost:8084/programaciones/1
+Accept: application/json
+Authorization: Bearer {{token}}
+
+### Crear programación
+POST http://localhost:8084/programaciones
+Content-Type: application/json
+Accept: application/json
+Authorization: Bearer {{token}}
+
+{
+  "conductor_id": 1,
+  "vehiculo_id": 1,
+  "ruta_id": 1,
+  "fecha_salida": "2026-12-05",
+  "hora_salida": "08:00:00",
+  "fecha_estimada_llegada": "2026-12-05",
+  "observaciones": "Programación de prueba"
+}
+
+### Reprogramar
+PUT http://localhost:8084/programaciones/1
+Content-Type: application/json
+Accept: application/json
+Authorization: Bearer {{token}}
+
+{
+  "hora_salida": "09:30:00",
+  "fecha_estimada_llegada": "2026-12-05",
+  "observaciones": "Hora modificada"
+}
+
+### Eliminar programación
+DELETE http://localhost:8084/programaciones/1
+Accept: application/json
+Authorization: Bearer {{token}}

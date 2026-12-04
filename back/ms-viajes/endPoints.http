@@ -1,1 +1,48 @@
-### PRUEBAS DE ENDPOINTS
+@token =
+@programacionId = 1
+
+### Listar seguimientos
+GET http://localhost:8085/viajes
+Accept: application/json
+Authorization: Bearer {{token}}
+
+### Filtrar seguimientos por estado
+GET http://localhost:8085/viajes?estado=en_transito
+Accept: application/json
+Authorization: Bearer {{token}}
+
+### Consultar historial de una programación
+GET http://localhost:8085/viajes/1/historial
+Accept: application/json
+Authorization: Bearer {{token}}
+
+### Iniciar viaje
+POST http://localhost:8085/viajes/1/iniciar
+Accept: application/json
+Authorization: Bearer {{token}}
+
+### Cambiar estado
+PATCH http://localhost:8085/viajes/1/estado
+Content-Type: application/json
+Accept: application/json
+Authorization: Bearer {{token}}
+
+{
+  "estado": "retrasado",
+  "novedad": "Demora por congestión vehicular"
+}
+
+### Registrar novedad
+POST http://localhost:8085/viajes/1/novedades
+Content-Type: application/json
+Accept: application/json
+Authorization: Bearer {{token}}
+
+{
+  "novedad": "La carga fue revisada antes de salir"
+}
+
+### Finalizar viaje
+POST http://localhost:8085/viajes/1/finalizar
+Accept: application/json
+Authorization: Bearer {{token}}

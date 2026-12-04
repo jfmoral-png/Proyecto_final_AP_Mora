@@ -1,1 +1,64 @@
-### PRUEBAS DE ENDPOINTS
+@token =
+@conductorId = 1
+
+### Listar conductores
+GET http://localhost:8082/conductores
+Accept: application/json
+Authorization: Bearer {{token}}
+
+### Buscar conductores
+GET http://localhost:8082/conductores?documento=&licencia=&estado=disponible
+Accept: application/json
+Authorization: Bearer {{token}}
+
+### Obtener conductor por ID
+GET http://localhost:8082/conductores/1
+Accept: application/json
+Authorization: Bearer {{token}}
+
+### Crear conductor
+POST http://localhost:8082/conductores
+Content-Type: application/json
+Accept: application/json
+Authorization: Bearer {{token}}
+
+{
+  "nombre": "Carlos",
+  "apellido": "Ramírez",
+  "documento": "100200300",
+  "telefono": "3001234567",
+  "correo": "carlos.ramirez@example.com",
+  "numero_licencia": "LIC-100200",
+  "categoria_licencia": "C",
+  "fecha_vencimiento_licencia": "2027-12-31",
+  "estado": "disponible"
+}
+
+### Actualizar conductor
+PUT http://localhost:8082/conductores/1
+Content-Type: application/json
+Accept: application/json
+Authorization: Bearer {{token}}
+
+{
+  "nombres": "Carlos",
+  "apellidos": "Ramírez",
+  "telefono": "3007654321",
+  "correo": "carlos.ramirez@example.com",
+  "estado": "disponible"
+}
+
+### Cambiar estado
+PATCH http://localhost:8082/conductores/1/estado
+Content-Type: application/json
+Accept: application/json
+Authorization: Bearer {{token}}
+
+{
+  "estado": "en_ruta"
+}
+
+### Eliminar conductor
+DELETE http://localhost:8082/conductores/1
+Accept: application/json
+Authorization: Bearer {{token}}

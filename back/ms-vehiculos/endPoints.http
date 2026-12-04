@@ -1,1 +1,61 @@
-### PRUEBAS DE ENDPOINTS
+@token =
+@vehiculoId = 1
+
+### Listar vehículos
+GET http://localhost:8083/vehiculos
+Accept: application/json
+Authorization: Bearer {{token}}
+
+### Buscar vehículos
+GET http://localhost:8083/vehiculos?placa=&estado=disponible&tipo=
+Accept: application/json
+Authorization: Bearer {{token}}
+
+### Consultar estado de vehículo
+GET http://localhost:8083/vehiculos/1/estado
+Accept: application/json
+Authorization: Bearer {{token}}
+
+### Crear vehículo
+POST http://localhost:8083/vehiculos
+Content-Type: application/json
+Accept: application/json
+Authorization: Bearer {{token}}
+
+{
+  "placa": "ABC123",
+  "tipo_vehiculo": "Camión",
+  "capacidad_carga": 5000,
+  "modelo": "2026",
+  "marca": "Chevrolet",
+  "estado": "disponible"
+}
+
+### Actualizar vehículo
+PUT http://localhost:8083/vehiculos/1
+Content-Type: application/json
+Accept: application/json
+Authorization: Bearer {{token}}
+
+{
+  "placa": "ABC123",
+  "tipo_vehiculo": "Camión",
+  "capacidad_carga": 5500,
+  "modelo": "2026",
+  "marca": "Chevrolet"
+}
+
+### Cambiar estado
+PATCH http://localhost:8083/vehiculos/1/estado
+Content-Type: application/json
+Accept: application/json
+Authorization: Bearer {{token}}
+
+{
+  "estado": "mantenimiento"
+}
+
+### Eliminar vehículo
+DELETE http://localhost:8083/vehiculos/1
+Accept: application/json
+Authorization: Bearer {{token}}
