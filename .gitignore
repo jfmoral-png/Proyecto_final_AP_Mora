@@ -1,5 +1,6 @@
 vendor/
 composer.lock
+!back/*/composer.lock
 .env
 .env.*
 !.env.example
