@@ -8,6 +8,8 @@
     };
     const TOKEN_KEY = "logitrans_token";
     const USER_KEY = "logitrans_user";
+    let floatingMessage = null;
+    let floatingMessageTimer = null;
 
     function clearSession() {
         localStorage.removeItem(TOKEN_KEY);
@@ -99,13 +101,68 @@
         return true;
     }
 
+    function dismissMessage() {
+        if (floatingMessageTimer) {
+            window.clearTimeout(floatingMessageTimer);
+            floatingMessageTimer = null;
+        }
+        if (floatingMessage) {
+            floatingMessage.classList.remove("is-visible");
+            floatingMessage.setAttribute("aria-hidden", "true");
+        }
+    }
+
+    function getFloatingMessage() {
+        if (floatingMessage) {
+            return floatingMessage;
+        }
+
+        floatingMessage = document.createElement("div");
+        floatingMessage.id = "floating-message";
+        floatingMessage.className = "floating-message";
+        floatingMessage.setAttribute("aria-hidden", "true");
+
+        const text = document.createElement("span");
+        text.className = "floating-message__text";
+        floatingMessage.appendChild(text);
+
+        const closeButton = document.createElement("button");
+        closeButton.id = "floating-message-close";
+        closeButton.type = "button";
+        closeButton.setAttribute("aria-label", "Cerrar mensaje");
+        closeButton.textContent = "×";
+        closeButton.addEventListener("click", dismissMessage);
+        floatingMessage.appendChild(closeButton);
+
+        document.body.appendChild(floatingMessage);
+        return floatingMessage;
+    }
+
     function showMessage(element, message, type) {
-        if (!element) {
+        if (element) {
+            element.textContent = "";
+            element.classList.toggle("is-error", type === "error");
+            element.classList.toggle("is-success", type === "success");
+        }
+
+        if (!message) {
+            dismissMessage();
             return;
         }
-        element.textContent = message || "";
-        element.classList.toggle("is-error", type === "error");
-        element.classList.toggle("is-success", type === "success");
+
+        const toast = getFloatingMessage();
+        toast.classList.remove("is-error", "is-success", "is-info");
+        toast.classList.add(type === "error" ? "is-error" : (type === "success" ? "is-success" : "is-info"));
+        toast.querySelector(".floating-message__text").textContent = message;
+        toast.setAttribute("role", type === "error" ? "alert" : "status");
+        toast.setAttribute("aria-live", type === "error" ? "assertive" : "polite");
+        toast.setAttribute("aria-hidden", "false");
+        toast.classList.add("is-visible");
+
+        if (floatingMessageTimer) {
+            window.clearTimeout(floatingMessageTimer);
+        }
+        floatingMessageTimer = window.setTimeout(dismissMessage, type === "error" ? 8000 : 5000);
     }
 
     window.LogiTransAPI = {

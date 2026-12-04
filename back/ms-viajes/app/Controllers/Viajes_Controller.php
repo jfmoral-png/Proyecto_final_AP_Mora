@@ -28,7 +28,7 @@ class Viajes_Controller
     {
         $latest = $this->latest($programacionId);
         if ($latest && in_array($latest->estado, ['cancelado', 'finalizado'], true)) {
-            throw new InvalidArgumentException('El viaje no puede iniciarse en su estado actual');
+            throw new InvalidArgumentException('No se puede iniciar este viaje porque ya está cancelado o finalizado.');
         }
         return $this->registerState($programacionId, 'en_transito', null);
     }
@@ -37,18 +37,18 @@ class Viajes_Controller
     {
         $allowed = ['programado', 'en_transito', 'retrasado', 'finalizado', 'cancelado'];
         if (!in_array($estado, $allowed, true)) {
-            throw new InvalidArgumentException('Estado de viaje no valido');
+            throw new InvalidArgumentException('No se pudo actualizar el viaje: selecciona un estado válido.');
         }
 
         $latest = $this->latest($programacionId);
         if ($estado === 'cancelado' && $latest && $latest->estado === 'finalizado') {
-            throw new InvalidArgumentException('No se puede cancelar un viaje finalizado');
+            throw new InvalidArgumentException('No se puede cancelar este viaje porque ya está finalizado.');
         }
         if ($estado === 'finalizado' && (!$latest || !in_array($latest->estado, ['en_transito', 'retrasado'], true))) {
-            throw new InvalidArgumentException('Solo se puede finalizar un viaje iniciado');
+            throw new InvalidArgumentException('No se puede finalizar este viaje porque todavía no se ha iniciado.');
         }
         if ($estado === 'en_transito' && $latest && $latest->estado === 'cancelado') {
-            throw new InvalidArgumentException('No se puede iniciar un viaje cancelado');
+            throw new InvalidArgumentException('No se puede iniciar este viaje porque está cancelado.');
         }
         return $this->registerState($programacionId, $estado, $novedad);
     }
@@ -56,14 +56,14 @@ class Viajes_Controller
     public function registerNovelty($programacionId, $novedad)
     {
         if (!is_string($novedad) || trim($novedad) === '') {
-            throw new InvalidArgumentException('La novedad es obligatoria');
+            throw new InvalidArgumentException('Escribe una novedad antes de guardarla.');
         }
         $latest = $this->latest($programacionId);
         if (!$latest) {
-            throw new InvalidArgumentException('No existe una programacion de viaje');
+            throw new InvalidArgumentException('No se encontró el viaje para registrar la novedad.');
         }
         if ($latest->estado === 'cancelado') {
-            throw new InvalidArgumentException('No se pueden registrar novedades en un viaje cancelado');
+            throw new InvalidArgumentException('No se puede registrar una novedad porque este viaje está cancelado.');
         }
         return $this->registerState($programacionId, $latest->estado, $novedad);
     }
@@ -84,7 +84,7 @@ class Viajes_Controller
     private function registerState($programacionId, $estado, $novedad)
     {
         if (!is_numeric($programacionId) || (int) $programacionId <= 0) {
-            throw new InvalidArgumentException('La programacion no existe');
+            throw new InvalidArgumentException('No se encontró la programación asociada a este viaje.');
         }
         return Viajes::create([
             'programacion_viaje_id' => (int) $programacionId,

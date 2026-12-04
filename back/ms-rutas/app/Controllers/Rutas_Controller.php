@@ -22,13 +22,16 @@ class Rutas_Controller
     public function createRuta($data)
     {
         if (!isset($data['distancia']) || (float) $data['distancia'] <= 0) {
-            throw new \InvalidArgumentException('La distancia debe ser mayor a cero');
+            throw new \InvalidArgumentException('No se pudo guardar la ruta: la distancia debe ser mayor que cero.');
+        }
+        if (empty($data['ciudad_origen']) || empty($data['ciudad_destino'])) {
+            throw new \InvalidArgumentException('No se pudo guardar la ruta: indica la ciudad de origen y la ciudad de destino.');
         }
         $exists = Rutas::where('ciudad_origen', $data['ciudad_origen'] ?? '')
             ->where('ciudad_destino', $data['ciudad_destino'] ?? '')
             ->exists();
         if ($exists) {
-            throw new \InvalidArgumentException('La ruta ya existe');
+            throw new \InvalidArgumentException('No se pudo guardar la ruta: ya existe una ruta con ese origen y destino.');
         }
         $ruta = Rutas::create($data);
         return $ruta;
@@ -39,7 +42,19 @@ class Rutas_Controller
         $ruta = Rutas::find($id);
         if ($ruta) {
             if (isset($data['distancia']) && (float) $data['distancia'] <= 0) {
-                throw new \InvalidArgumentException('La distancia debe ser mayor a cero');
+                throw new \InvalidArgumentException('No se pudo guardar la ruta: la distancia debe ser mayor que cero.');
+            }
+            $origin = $data['ciudad_origen'] ?? $ruta->ciudad_origen;
+            $destination = $data['ciudad_destino'] ?? $ruta->ciudad_destino;
+            if (empty($origin) || empty($destination)) {
+                throw new \InvalidArgumentException('No se pudo guardar la ruta: indica la ciudad de origen y la ciudad de destino.');
+            }
+            $exists = Rutas::where('ciudad_origen', $origin)
+                ->where('ciudad_destino', $destination)
+                ->where('id', '!=', $id)
+                ->exists();
+            if ($exists) {
+                throw new \InvalidArgumentException('No se pudo guardar la ruta: ya existe una ruta con ese origen y destino.');
             }
             $ruta->update($data);
             return $ruta;

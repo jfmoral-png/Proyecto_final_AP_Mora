@@ -67,7 +67,7 @@ class Conductores_Controller
     public function changeStatus($id, $estado)
     {
         if (!in_array($estado, ['disponible', 'en_ruta', 'inactivo'], true)) {
-            throw new \InvalidArgumentException('Estado de conductor no valido');
+            throw new \InvalidArgumentException('No se pudo actualizar el conductor: selecciona un estado válido.');
         }
 
         $conductor = Conductores::find($id);
@@ -84,7 +84,7 @@ class Conductores_Controller
     {
         if (isset($data['fecha_vencimiento_licencia']) &&
             strtotime($data['fecha_vencimiento_licencia']) === false) {
-            throw new \InvalidArgumentException('Fecha de vencimiento invalida');
+            throw new \InvalidArgumentException('No se pudo guardar el conductor: la fecha de vencimiento de la licencia no es válida.');
         }
 
         if (isset($data['documento'])) {
@@ -93,7 +93,7 @@ class Conductores_Controller
                 $query->where('id', '!=', $ignoreId);
             }
             if ($query->exists()) {
-                throw new \InvalidArgumentException('El documento ya existe');
+                throw new \InvalidArgumentException('No se pudo guardar el conductor: ese número de documento ya está registrado.');
             }
         }
 
@@ -103,7 +103,7 @@ class Conductores_Controller
                 $query->where('id', '!=', $ignoreId);
             }
             if ($query->exists()) {
-                throw new \InvalidArgumentException('La licencia ya existe');
+                throw new \InvalidArgumentException('No se pudo guardar el conductor: ese número de licencia ya está registrado.');
             }
         }
     }

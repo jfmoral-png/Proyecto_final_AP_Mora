@@ -72,21 +72,26 @@ class Vehiculos_Repositori
     {
         $data = $request->getParsedBody();
         $controller = new Vehiculos_Controller();
-        $vehiculo = $controller->changeStatus($args['id'], $data['estado'] ?? '');
-        $response->getBody()->write(json_encode($vehiculo ? [
-            'message' => 'Estado actualizado',
-            'vehiculo' => $vehiculo,
-        ] : ['error' => 'Vehiculo no encontrado']));
-        return $response
-            ->withStatus($vehiculo ? 200 : 404)
-            ->withHeader('Content-Type', 'application/json');
+        try {
+            $vehiculo = $controller->changeStatus($args['id'], $data['estado'] ?? '');
+            $response->getBody()->write(json_encode($vehiculo ? [
+                'message' => 'Estado del vehículo actualizado.',
+                'vehiculo' => $vehiculo,
+            ] : ['error' => 'No se encontró el vehículo que quieres actualizar.']));
+            return $response
+                ->withStatus($vehiculo ? 200 : 404)
+                ->withHeader('Content-Type', 'application/json');
+        } catch (\InvalidArgumentException $e) {
+            $response->getBody()->write(json_encode(['error' => $e->getMessage()]));
+            return $response->withStatus(422)->withHeader('Content-Type', 'application/json');
+        }
     }
 
     public function deleteVehiculo(Request $request, Response $response, array $args): Response
     {
         $controller = new Vehiculos_Controller();
         $deleted = $controller->deleteVehiculo($args['id']);
-        $response->getBody()->write(json_encode(['message' => $deleted ? 'Vehiculo eliminado' : 'Vehiculo no encontrado']));
+        $response->getBody()->write(json_encode(['message' => $deleted ? 'Vehículo eliminado.' : 'No se encontró el vehículo que quieres eliminar.']));
         return $response
             ->withStatus($deleted ? 200 : 404)
             ->withHeader('Content-Type', 'application/json');

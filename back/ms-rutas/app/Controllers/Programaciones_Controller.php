@@ -45,7 +45,7 @@ class Programaciones_Controller
         }
 
         $merged = array_merge($programacion->toArray(), $data);
-        $this->validate($merged);
+        $this->validate($merged, $id);
         $programacion->update($data);
         return $programacion;
     }
@@ -60,32 +60,46 @@ class Programaciones_Controller
         return true;
     }
 
-    private function validate(array $data)
+    private function validate(array $data, $ignoreId = null)
     {
         foreach (['conductor_id', 'vehiculo_id', 'ruta_id', 'fecha_salida', 'hora_salida', 'fecha_estimada_llegada'] as $field) {
             if (!isset($data[$field]) || $data[$field] === '') {
-                throw new InvalidArgumentException('El campo ' . $field . ' es obligatorio');
+                $fieldNames = [
+                    'conductor_id' => 'conductor',
+                    'vehiculo_id' => 'vehículo',
+                    'ruta_id' => 'ruta',
+                    'fecha_salida' => 'fecha de salida',
+                    'hora_salida' => 'hora de salida',
+                    'fecha_estimada_llegada' => 'fecha estimada de llegada',
+                ];
+                throw new InvalidArgumentException('No se pudo guardar la programación: el campo ' . $fieldNames[$field] . ' es obligatorio.');
             }
         }
 
         if (strtotime($data['fecha_estimada_llegada']) < strtotime($data['fecha_salida'])) {
-            throw new InvalidArgumentException('La llegada estimada no puede ser anterior a la salida');
+            throw new InvalidArgumentException('No se pudo guardar la programación: la fecha estimada de llegada no puede ser anterior a la fecha de salida.');
         }
 
         $busy = Programaciones::where('conductor_id', $data['conductor_id'])
             ->whereIn('estado', ['programado', 'en_transito', 'retrasado'])
             ->where('fecha_salida', $data['fecha_salida'])
+            ->when($ignoreId !== null, function ($query) use ($ignoreId) {
+                $query->where('id', '!=', $ignoreId);
+            })
             ->exists();
         if ($busy) {
-            throw new InvalidArgumentException('El conductor ya tiene un viaje activo ese dia');
+            throw new InvalidArgumentException('No se puede programar el viaje: el conductor seleccionado ya tiene un viaje activo en esa fecha. Elige otro conductor o una fecha diferente.');
         }
 
         $busyVehicle = Programaciones::where('vehiculo_id', $data['vehiculo_id'])
             ->whereIn('estado', ['programado', 'en_transito', 'retrasado'])
             ->where('fecha_salida', $data['fecha_salida'])
+            ->when($ignoreId !== null, function ($query) use ($ignoreId) {
+                $query->where('id', '!=', $ignoreId);
+            })
             ->exists();
         if ($busyVehicle) {
-            throw new InvalidArgumentException('El vehiculo ya tiene un viaje activo ese dia');
+            throw new InvalidArgumentException('No se puede programar el viaje: el vehículo seleccionado ya tiene un viaje activo en esa fecha. Elige otro vehículo o una fecha diferente.');
         }
     }
 }

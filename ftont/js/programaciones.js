@@ -117,6 +117,40 @@ async function loadSchedules() {
     renderSchedules(schedules);
 }
 
+async function validateScheduleAvailability(driverId, vehicleId) {
+    const [drivers, vehicles] = await Promise.all([
+        LogiTransAPI.request("conductores", "/conductores"),
+        LogiTransAPI.request("vehiculos", "/vehiculos"),
+    ]);
+    scheduleDrivers = drivers;
+    scheduleVehicles = vehicles;
+
+    const driver = drivers.find(function (item) {
+        return String(item.id) === String(driverId);
+    });
+    if (!driver) {
+        throw new Error("No se encontró el conductor seleccionado. Actualiza la página y elige otro.");
+    }
+    if (driver.estado !== "disponible") {
+        const status = driver.estado === "en_ruta" ? "está ocupado en otro viaje" : "no está disponible";
+        throw new Error("No se puede programar: el conductor " + driverName(driver) + " " + status + ". Elige un conductor disponible.");
+    }
+
+    const vehicle = vehicles.find(function (item) {
+        return String(item.id) === String(vehicleId);
+    });
+    if (!vehicle) {
+        throw new Error("No se encontró el vehículo seleccionado. Actualiza la página y elige otro.");
+    }
+    if (vehicle.estado === "mantenimiento") {
+        throw new Error("No se puede programar: el vehículo " + vehicle.placa + " está en mantenimiento. Elige otro vehículo.");
+    }
+    if (vehicle.estado !== "disponible") {
+        const status = vehicle.estado === "en_ruta" ? "está ocupado en otro viaje" : "no está disponible";
+        throw new Error("No se puede programar: el vehículo " + vehicle.placa + " " + status + ". Elige un vehículo disponible.");
+    }
+}
+
 function setScheduleForm(schedule) {
     let drivers = scheduleDrivers.filter(function (driver) {
         return driver.estado === "disponible";
@@ -182,6 +216,7 @@ scheduleForm.addEventListener("submit", async function (event) {
     delete values.id;
 
     try {
+        await validateScheduleAvailability(values.conductor_id, values.vehiculo_id);
         await LogiTransAPI.request("rutas", id ? "/programaciones/" + encodeURIComponent(id) : "/programaciones", {
             method: id ? "PUT" : "POST",
             body: values,

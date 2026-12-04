@@ -53,6 +53,9 @@ class Conductores_Repositori
                 $response->getBody()->write(json_encode(['message' => 'Error al crear el conductor']));
                 return $response->withStatus(400)->withHeader("Content-Type", "application/json");
             }
+        } catch (\InvalidArgumentException $e) {
+            $response->getBody()->write(json_encode(['error' => $e->getMessage()]));
+            return $response->withStatus(422)->withHeader("Content-Type", "application/json");
         } catch (\Exception $e) {
             $response->getBody()->write(json_encode(['message' => 'Error: ' . $e->getMessage()]));
             return $response->withStatus(500)->withHeader("Content-Type", "application/json");
@@ -104,6 +107,9 @@ class Conductores_Repositori
                 $response->getBody()->write(json_encode(['message' => 'Conductor no encontrado']));
                 return $response->withStatus(404)->withHeader("Content-Type", "application/json");
             }
+        } catch (\InvalidArgumentException $e) {
+            $response->getBody()->write(json_encode(['error' => $e->getMessage()]));
+            return $response->withStatus(422)->withHeader("Content-Type", "application/json");
         } catch (\Exception $e) {
             $response->getBody()->write(json_encode(['message' => 'Error: ' . $e->getMessage()]));
             return $response->withStatus(500)->withHeader("Content-Type", "application/json");

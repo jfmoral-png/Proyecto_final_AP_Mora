@@ -77,7 +77,7 @@ class Vehiculos_Controller
     public function changeStatus($id, $estado)
     {
         if (!in_array($estado, ['disponible', 'en_ruta', 'mantenimiento', 'inactivo'], true)) {
-            throw new InvalidArgumentException('Estado de vehiculo no valido');
+            throw new InvalidArgumentException('No se pudo actualizar el vehículo: selecciona un estado válido.');
         }
 
         $vehiculo = Vehiculos::find($id);
@@ -93,7 +93,7 @@ class Vehiculos_Controller
     private function validateVehiculo(array $data, $ignoreId = null)
     {
         if (isset($data['capacidad_carga']) && (float) $data['capacidad_carga'] <= 0) {
-            throw new InvalidArgumentException('La capacidad debe ser mayor a cero');
+            throw new InvalidArgumentException('No se pudo guardar el vehículo: la capacidad de carga debe ser mayor que cero.');
         }
 
         if (isset($data['placa'])) {
@@ -102,7 +102,7 @@ class Vehiculos_Controller
                 $query->where('id', '!=', $ignoreId);
             }
             if ($query->exists()) {
-                throw new InvalidArgumentException('La placa ya existe');
+                throw new InvalidArgumentException('No se pudo guardar el vehículo: esa placa ya está registrada.');
             }
         }
     }
